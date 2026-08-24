@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.customer.HomeController"
+            styleClass="page">
+
+    <!-- =========================== filter bar =========================== -->
+    <top>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField"
+                           promptText="Search restaurants, cuisines or areas"
+                           prefWidth="340"/>
+
+                <ComboBox fx:id="sortCombo" prefWidth="200"/>
+
+                <CheckBox fx:id="openOnlyCheck" text="Open now"/>
+                <CheckBox fx:id="favouritesOnlyCheck" text="Favourites"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label fx:id="resultCountLabel" styleClass="muted-text" text=""/>
+            </HBox>
+
+            <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                        prefHeight="46" minHeight="46">
+                <HBox fx:id="categoryChips" spacing="8" alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="4" right="2" bottom="4" left="2"/>
+                    </padding>
+                </HBox>
+            </ScrollPane>
+        </VBox>
+    </top>
+
+    <!-- ========================= restaurant grid ======================== -->
+    <center>
+        <StackPane>
+            <ScrollPane fx:id="resultScroll" fitToWidth="true">
+                <VBox spacing="14">
+                    <padding>
+                        <Insets top="2" right="4" bottom="24" left="2"/>
+                    </padding>
+                    <FlowPane fx:id="restaurantGrid" hgap="16" vgap="16"/>
+                </VBox>
+            </ScrollPane>
+
+            <StackPane fx:id="statePane" visible="false" managed="false"/>
+        </StackPane>
+    </center>
+</BorderPane>

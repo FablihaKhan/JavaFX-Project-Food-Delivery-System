@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.common.AppShellController"
+            styleClass="app-shell"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ========================= reusable sidebar ========================= -->
+    <left>
+        <VBox styleClass="sidebar">
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane styleClass="brand-mark, brand-mark-small">
+                    <Label styleClass="brand-mark-glyph" text="FE"/>
+                </StackPane>
+                <VBox spacing="0">
+                    <Label styleClass="sidebar-brand" text="FoodExpress"/>
+                    <Label fx:id="roleLabel" styleClass="sidebar-role" text="ROLE"/>
+                </VBox>
+            </HBox>
+
+            <Label styleClass="sidebar-section" text="MENU"/>
+
+            <!-- Navigation buttons are added here by AppShellController, based on the
+                 signed-in user's role. -->
+            <VBox fx:id="navBox" spacing="3"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="sidebar-footer" spacing="8">
+                <Label fx:id="dataNoteLabel" styleClass="faint-text" wrapText="true"
+                       text="Demo data lives in memory and resets when the app restarts."/>
+                <Button fx:id="signOutButton"
+                        styleClass="button, btn-neutral, btn-small, btn-block"
+                        text="Sign out"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ============== top bar and content, right of the sidebar ============== -->
+    <center>
+        <BorderPane>
+            <top>
+                <HBox styleClass="topbar">
+                    <VBox spacing="1">
+                        <Label fx:id="titleLabel" styleClass="topbar-title" text="Dashboard"/>
+                        <Label fx:id="subtitleLabel" styleClass="topbar-subtitle" text=""/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <HBox fx:id="topBarActions" alignment="CENTER_RIGHT" spacing="9"/>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="9">
+                        <VBox alignment="CENTER_RIGHT" spacing="0">
+                            <Label fx:id="userNameLabel" styleClass="h4" text=""/>
+                            <Label fx:id="userEmailLabel" styleClass="faint-text" text=""/>
+                        </VBox>
+                        <StackPane styleClass="avatar">
+                            <Label fx:id="avatarLabel" text="?"/>
+                        </StackPane>
+                    </HBox>
+                </HBox>
+            </top>
+
+            <center>
+                <StackPane fx:id="contentArea"/>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

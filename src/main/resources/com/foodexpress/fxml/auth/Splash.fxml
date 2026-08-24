@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.foodexpress.controller.auth.SplashController"
+           styleClass="splash-root"
+           prefWidth="900" prefHeight="620">
+
+    <VBox alignment="CENTER" spacing="20">
+        <padding>
+            <Insets top="40" right="60" bottom="40" left="60"/>
+        </padding>
+
+        <StackPane styleClass="splash-mark">
+            <Label text="🍽"/>
+        </StackPane>
+
+        <VBox alignment="CENTER" spacing="6">
+            <Label styleClass="splash-title" text="FoodExpress"/>
+            <Label styleClass="splash-tagline" text="Order food. Track it live. Delivered fast."/>
+        </VBox>
+
+        <Region prefHeight="14"/>
+
+        <VBox alignment="CENTER" spacing="9" maxWidth="360">
+            <ProgressBar fx:id="progressBar"
+                         styleClass="splash-progress"
+                         prefWidth="320"
+                         progress="0.0"/>
+            <Label fx:id="statusLabel" styleClass="splash-status" text="Starting up..."/>
+        </VBox>
+
+        <Region prefHeight="10"/>
+
+        <HBox alignment="CENTER">
+            <Label styleClass="splash-note" wrapText="true" maxWidth="440"
+                   text="Demonstration build - all data is held in memory and resets when the application is closed."/>
+        </HBox>
+    </VBox>
+</StackPane>

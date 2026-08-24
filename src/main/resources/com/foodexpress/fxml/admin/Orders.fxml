@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.admin.OrderMonitoringController"
+            styleClass="page">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Search order number or customer"
+                       prefWidth="260"/>
+            <ComboBox fx:id="statusCombo" prefWidth="180"/>
+            <ComboBox fx:id="restaurantCombo" prefWidth="200"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" styleClass="muted-text" text=""/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="numberColumn" text="Order" prefWidth="100"/>
+                <TableColumn fx:id="customerColumn" text="Customer" prefWidth="150"/>
+                <TableColumn fx:id="restaurantColumn" text="Restaurant" prefWidth="170"/>
+                <TableColumn fx:id="itemsColumn" text="Items" prefWidth="230"/>
+                <TableColumn fx:id="totalColumn" text="Total" prefWidth="120"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+                <TableColumn fx:id="riderColumn" text="Rider" prefWidth="140"/>
+                <TableColumn fx:id="placedColumn" text="Placed" prefWidth="130"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.customer.OrderDetailsController"
+            styleClass="page">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+            <Button fx:id="backButton" styleClass="button, btn-ghost, btn-small"
+                    text="←   Back to orders"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="cancelButton" styleClass="button, btn-danger, btn-small"
+                    text="Cancel order" managed="false" visible="false"/>
+            <Button fx:id="reviewRestaurantButton" styleClass="button, btn-primary, btn-small"
+                    text="Review the restaurant" managed="false" visible="false"/>
+            <Button fx:id="reviewRiderButton" styleClass="button, btn-secondary, btn-small"
+                    text="Review the rider" managed="false" visible="false"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <HBox spacing="18">
+                <padding>
+                    <Insets top="2" right="6" bottom="24" left="2"/>
+                </padding>
+
+                <VBox spacing="16" HBox.hgrow="ALWAYS">
+
+                    <VBox styleClass="card" spacing="12">
+                        <HBox spacing="9" alignment="CENTER_LEFT">
+                            <Label fx:id="numberLabel" styleClass="h2" text=""/>
+                            <Label fx:id="statusBadge" styleClass="badge" text=""/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="etaLabel" styleClass="badge, badge-brand" text=""/>
+                        </HBox>
+                        <Label fx:id="restaurantLabel" styleClass="h4" text=""/>
+                        <Label fx:id="placedLabel" styleClass="muted-text" text=""/>
+                        <VBox fx:id="noticeBox" styleClass="auth-error-box"
+                              managed="false" visible="false">
+                            <Label fx:id="noticeLabel" text=""/>
+                        </VBox>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="14">
+                        <Label styleClass="h3" text="Order progress"/>
+                        <VBox fx:id="timelineBox" spacing="0"/>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="10">
+                        <Label styleClass="h3" text="Your reviews"/>
+                        <VBox fx:id="reviewsBox" spacing="10"/>
+                    </VBox>
+                </VBox>
+
+                <VBox spacing="16" minWidth="340" prefWidth="360">
+
+                    <VBox styleClass="card" spacing="10">
+                        <Label styleClass="h3" text="Delivery"/>
+                        <VBox fx:id="deliveryBox" spacing="6"/>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="10">
+                        <Label styleClass="h3" text="Items"/>
+                        <VBox fx:id="itemsBox" spacing="8"/>
+                        <StackPane styleClass="divider"/>
+                        <VBox fx:id="totalsBox" spacing="7"/>
+                    </VBox>
+
+                    <VBox styleClass="card" spacing="10">
+                        <Label styleClass="h3" text="Payment"/>
+                        <VBox fx:id="paymentBox" spacing="6"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

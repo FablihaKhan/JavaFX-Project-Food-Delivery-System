@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.restaurant.SalesAnalyticsController"
+            fitToWidth="true" styleClass="page">
+
+    <VBox spacing="18">
+        <padding>
+            <Insets top="2" right="6" bottom="24" left="2"/>
+        </padding>
+
+        <FlowPane fx:id="statsPane" hgap="14" vgap="14"/>
+
+        <HBox spacing="16">
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label styleClass="h3" text="Best sellers"/>
+                <VBox fx:id="topItemsBox" spacing="10"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label styleClass="h3" text="Order outcomes"/>
+                <VBox fx:id="breakdownBox" spacing="10"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="card" spacing="12">
+            <Label styleClass="h3" text="Delivered orders"/>
+            <VBox fx:id="ordersBox" spacing="9"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

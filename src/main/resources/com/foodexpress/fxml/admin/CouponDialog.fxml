@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.foodexpress.controller.admin.CouponDialogController"
+      spacing="13" prefWidth="470" styleClass="page">
+
+    <padding>
+        <Insets top="20" right="22" bottom="20" left="22"/>
+    </padding>
+
+    <Label fx:id="titleLabel" styleClass="h2" text="Create coupon"/>
+
+    <VBox fx:id="errorBox" styleClass="auth-error-box" managed="false" visible="false">
+        <Label fx:id="errorLabel" text=""/>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="CODE"/>
+            <TextField fx:id="codeField" promptText="e.g. WELCOME20"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="TYPE"/>
+            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6">
+        <Label styleClass="field-label" text="DESCRIPTION"/>
+        <TextField fx:id="descriptionField"
+                   promptText="What the customer sees, e.g. 20 percent off up to BDT 150"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox fx:id="percentageBox" spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="PERCENTAGE OFF"/>
+            <TextField fx:id="percentageField" promptText="e.g. 20"/>
+        </VBox>
+        <VBox fx:id="amountBox" spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="AMOUNT OFF (BDT)"/>
+            <TextField fx:id="amountField" promptText="e.g. 100"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12">
+        <VBox fx:id="maxDiscountBox" spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="MAXIMUM DISCOUNT (BDT)"/>
+            <TextField fx:id="maxDiscountField" promptText="Blank for no cap"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="MINIMUM ORDER (BDT)"/>
+            <TextField fx:id="minimumOrderField" promptText="0 for no minimum"/>
+        </VBox>
+    </HBox>
+
+    <StackPane styleClass="divider"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancelButton" styleClass="button, btn-ghost" text="Cancel"/>
+        <Button fx:id="saveButton" styleClass="button, btn-primary" text="Save coupon"/>
+    </HBox>
+</VBox>

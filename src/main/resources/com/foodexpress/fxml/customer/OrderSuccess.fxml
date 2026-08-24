@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.customer.OrderSuccessController"
+            fitToWidth="true" styleClass="page">
+
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="16" maxWidth="640">
+            <padding>
+                <Insets top="14" right="6" bottom="24" left="6"/>
+            </padding>
+
+            <VBox styleClass="card" spacing="14" alignment="CENTER">
+                <StackPane styleClass="brand-mark">
+                    <Label styleClass="brand-mark-glyph" text="✓"/>
+                </StackPane>
+                <Label styleClass="h1" text="Order placed"/>
+                <Label fx:id="orderNumberLabel" styleClass="h3" text=""/>
+                <Label fx:id="summaryLabel" styleClass="muted-text" wrapText="true"
+                       text=""/>
+                <Label fx:id="etaLabel" styleClass="badge, badge-brand" text=""/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label styleClass="h3" text="What happens next"/>
+                <VBox fx:id="stepsBox" spacing="10"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10">
+                <Label styleClass="h3" text="Payment"/>
+                <VBox fx:id="paymentBox" spacing="7"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10">
+                <Label styleClass="h3" text="Order details"/>
+                <VBox fx:id="itemsBox" spacing="7"/>
+                <StackPane styleClass="divider"/>
+                <VBox fx:id="totalsBox" spacing="7"/>
+            </VBox>
+
+            <HBox spacing="10">
+                <Button fx:id="trackButton" styleClass="button, btn-primary, btn-large"
+                        text="Track this order" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="browseButton" styleClass="button, btn-secondary, btn-large"
+                        text="Order something else" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

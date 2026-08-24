@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane xmlns="http://javafx.com/javafx/21"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.foodexpress.controller.auth.LoginController"
+          styleClass="auth-root"
+          prefWidth="1100" prefHeight="700">
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="44" hgrow="ALWAYS"/>
+        <ColumnConstraints percentWidth="56" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <!-- ============================ brand hero ============================ -->
+    <VBox GridPane.columnIndex="0" GridPane.rowIndex="0"
+          styleClass="auth-hero" alignment="CENTER_LEFT" spacing="20">
+
+        <HBox alignment="CENTER_LEFT" spacing="14">
+            <StackPane styleClass="brand-mark">
+                <Label styleClass="brand-mark-glyph" text="FE"/>
+            </StackPane>
+            <VBox spacing="1">
+                <Label styleClass="auth-hero-title" text="FoodExpress"/>
+                <Label styleClass="auth-hero-sub" text="Desktop food ordering and delivery"/>
+            </VBox>
+        </HBox>
+
+        <Region prefHeight="6"/>
+
+        <Label styleClass="auth-hero-sub" wrapText="true" maxWidth="380"
+               text="One application, four roles. Order as a customer, run a kitchen as a manager, deliver as a rider, and oversee everything as an admin."/>
+
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label styleClass="auth-hero-point" text="🍔"/>
+                <Label styleClass="auth-hero-point" text="Browse restaurants, build a cart, apply coupons"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label styleClass="auth-hero-point" text="🧾"/>
+                <Label styleClass="auth-hero-point" text="Accept orders, manage a live menu, watch sales"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label styleClass="auth-hero-point" text="🛵"/>
+                <Label styleClass="auth-hero-point" text="Pick up, deliver and track earnings"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label styleClass="auth-hero-point" text="📊"/>
+                <Label styleClass="auth-hero-point" text="Assign riders, manage coupons, read analytics"/>
+            </HBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Label styleClass="auth-hero-note" maxWidth="380"
+               text="Demonstration build. Every restaurant, order and payment on this screen is simulated demo data held in memory only."/>
+    </VBox>
+
+    <!-- ============================ sign-in card ========================== -->
+    <StackPane GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="CENTER">
+        <padding>
+            <Insets top="28" right="46" bottom="28" left="46"/>
+        </padding>
+
+        <VBox styleClass="auth-card" spacing="15" maxWidth="440" alignment="TOP_LEFT">
+
+            <VBox spacing="3">
+                <Label styleClass="h2" text="Welcome back"/>
+                <Label styleClass="muted-text" text="Sign in to continue to your dashboard"/>
+            </VBox>
+
+            <VBox fx:id="errorBox" styleClass="auth-error-box" managed="false" visible="false">
+                <Label fx:id="errorLabel" text=""/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="EMAIL ADDRESS"/>
+                <TextField fx:id="emailField" promptText="you@foodexpress.com"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="PASSWORD"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <CheckBox fx:id="showPasswordCheck" text="Show password"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink fx:id="demoAccountsLink" styleClass="btn-link" text="Demo accounts"/>
+            </HBox>
+
+            <Button fx:id="signInButton"
+                    styleClass="button, btn-primary, btn-large, btn-block"
+                    text="Sign in"
+                    defaultButton="true"/>
+
+            <HBox alignment="CENTER" spacing="5">
+                <Label styleClass="muted-text" text="New to FoodExpress?"/>
+                <Hyperlink fx:id="registerLink" styleClass="btn-link" text="Create a customer account"/>
+            </HBox>
+
+            <Region prefHeight="2"/>
+
+            <VBox styleClass="demo-panel" spacing="9">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="demo-panel-title" text="DEMO ACCOUNTS - CLICK TO FILL"/>
+                </HBox>
+
+                <HBox spacing="9">
+                    <VBox fx:id="demoCustomer" styleClass="demo-account-row" spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="demo-account-role" text="CUSTOMER"/>
+                        <Label styleClass="demo-account-cred" text="customer@foodexpress.com"/>
+                        <Label styleClass="demo-account-cred" text="customer123"/>
+                    </VBox>
+                    <VBox fx:id="demoManager" styleClass="demo-account-row" spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="demo-account-role" text="RESTAURANT MANAGER"/>
+                        <Label styleClass="demo-account-cred" text="manager@foodexpress.com"/>
+                        <Label styleClass="demo-account-cred" text="manager123"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="9">
+                    <VBox fx:id="demoRider" styleClass="demo-account-row" spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="demo-account-role" text="RIDER"/>
+                        <Label styleClass="demo-account-cred" text="rider@foodexpress.com"/>
+                        <Label styleClass="demo-account-cred" text="rider123"/>
+                    </VBox>
+                    <VBox fx:id="demoAdmin" styleClass="demo-account-row" spacing="2" HBox.hgrow="ALWAYS">
+                        <Label styleClass="demo-account-role" text="ADMIN"/>
+                        <Label styleClass="demo-account-cred" text="admin@foodexpress.com"/>
+                        <Label styleClass="demo-account-cred" text="admin123"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </StackPane>
+</GridPane>

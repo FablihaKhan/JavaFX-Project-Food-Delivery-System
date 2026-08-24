@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.admin.RiderManagementController"
+            styleClass="page">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+            <HBox fx:id="filterChips" spacing="8" alignment="CENTER_LEFT"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" styleClass="muted-text" text=""/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Rider" prefWidth="170"/>
+                <TableColumn fx:id="vehicleColumn" text="Vehicle" prefWidth="170"/>
+                <TableColumn fx:id="zoneColumn" text="Zone" prefWidth="150"/>
+                <TableColumn fx:id="deliveriesColumn" text="Deliveries" prefWidth="100"/>
+                <TableColumn fx:id="earningsColumn" text="Earnings" prefWidth="130"/>
+                <TableColumn fx:id="ratingColumn" text="Rating" prefWidth="90"/>
+                <TableColumn fx:id="stateColumn" text="State" prefWidth="110"/>
+                <TableColumn fx:id="actionColumn" text="Action" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.customer.CartController"
+            styleClass="page">
+
+    <center>
+        <StackPane>
+            <HBox fx:id="cartLayout" spacing="18">
+
+                <!-- cart items -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS">
+                    <HBox spacing="9" alignment="CENTER_LEFT">
+                        <Label fx:id="restaurantLabel" styleClass="section-title" text=""/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="clearCartButton" styleClass="button, btn-ghost, btn-small"
+                                text="Clear cart"/>
+                    </HBox>
+
+                    <VBox fx:id="minimumWarning" styleClass="auth-error-box"
+                          managed="false" visible="false">
+                        <Label fx:id="minimumWarningLabel" text=""/>
+                    </VBox>
+
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="itemsBox" spacing="10">
+                            <padding>
+                                <Insets top="2" right="4" bottom="12" left="2"/>
+                            </padding>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- order summary -->
+                <VBox fx:id="summaryPanel" styleClass="summary-panel">
+                    <Label styleClass="h3" text="Order summary"/>
+
+                    <VBox spacing="7">
+                        <Label styleClass="field-label" text="COUPON CODE"/>
+                        <HBox spacing="8">
+                            <TextField fx:id="couponField" promptText="e.g. WELCOME20"
+                                       HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="applyCouponButton"
+                                    styleClass="button, btn-secondary, btn-small" text="Apply"/>
+                        </HBox>
+                        <Label fx:id="couponMessage" styleClass="muted-text" wrapText="true"
+                               managed="false" visible="false" text=""/>
+                        <HBox fx:id="availableCoupons" spacing="6"/>
+                    </VBox>
+
+                    <StackPane styleClass="divider"/>
+
+                    <VBox fx:id="totalsBox" spacing="8"/>
+
+                    <StackPane styleClass="divider"/>
+
+                    <Button fx:id="checkoutButton"
+                            styleClass="button, btn-primary, btn-large, btn-block"
+                            text="Go to checkout"/>
+                    <Button fx:id="continueShoppingButton"
+                            styleClass="button, btn-ghost, btn-small, btn-block"
+                            text="Continue browsing"/>
+                </VBox>
+            </HBox>
+
+            <StackPane fx:id="statePane" visible="false" managed="false"/>
+        </StackPane>
+    </center>
+</BorderPane>

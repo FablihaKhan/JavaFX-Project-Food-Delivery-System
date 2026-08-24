@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.admin.UserManagementController"
+            styleClass="page">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Search by name or email" prefWidth="280"/>
+            <HBox fx:id="roleChips" spacing="8" alignment="CENTER_LEFT"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" styleClass="muted-text" text=""/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="190"/>
+                <TableColumn fx:id="emailColumn" text="Email" prefWidth="230"/>
+                <TableColumn fx:id="roleColumn" text="Role" prefWidth="150"/>
+                <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="130"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="110"/>
+                <TableColumn fx:id="actionColumn" text="Action" prefWidth="130"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

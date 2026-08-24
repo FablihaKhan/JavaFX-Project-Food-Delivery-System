@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodexpress.controller.customer.CheckoutController"
+            styleClass="page">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="0" right="0" bottom="14" left="0"/>
+            </padding>
+            <Button fx:id="backButton" styleClass="button, btn-ghost, btn-small"
+                    text="←   Back to cart"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <HBox spacing="18">
+
+                <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS">
+                    <VBox spacing="16">
+                        <padding>
+                            <Insets top="2" right="6" bottom="20" left="2"/>
+                        </padding>
+
+                        <!-- delivery address -->
+                        <VBox styleClass="card" spacing="12">
+                            <Label styleClass="h3" text="Delivery address"/>
+                            <VBox fx:id="addressBox" spacing="9"/>
+                            <VBox spacing="6">
+                                <Label styleClass="field-label" text="NOTE FOR THE RIDER (OPTIONAL)"/>
+                                <TextField fx:id="deliveryNoteField"
+                                           promptText="e.g. Ring the bell twice"/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- payment -->
+                        <VBox styleClass="card" spacing="12">
+                            <HBox spacing="9" alignment="CENTER_LEFT">
+                                <Label styleClass="h3" text="Payment method"/>
+                                <Label styleClass="badge, badge-info" text="SIMULATED"/>
+                            </HBox>
+                            <Label styleClass="muted-text" wrapText="true"
+                                   text="Payments in FoodExpress are simulations. No card details are ever requested or stored, and no real money moves."/>
+                            <VBox fx:id="paymentBox" spacing="9"/>
+
+                            <VBox styleClass="card-flat" spacing="6">
+                                <CheckBox fx:id="simulateFailureCheck"
+                                          text="Simulate a declined payment (demo option)"/>
+                                <Label styleClass="faint-text" wrapText="true"
+                                       text="Ticking this makes the simulated card payment fail, so the failure path can be shown during a demonstration. Cash on delivery is unaffected."/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- items -->
+                        <VBox styleClass="card" spacing="12">
+                            <Label styleClass="h3" text="Your order"/>
+                            <Label fx:id="restaurantLabel" styleClass="muted-text" text=""/>
+                            <VBox fx:id="itemsBox" spacing="8"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- summary -->
+                <VBox fx:id="summaryPanel" styleClass="summary-panel">
+                    <Label styleClass="h3" text="Payment summary"/>
+                    <VBox fx:id="totalsBox" spacing="8"/>
+                    <StackPane styleClass="divider"/>
+                    <Button fx:id="placeOrderButton"
+                            styleClass="button, btn-primary, btn-large, btn-block"
+                            text="Place order"/>
+                    <HBox fx:id="busyRow" alignment="CENTER" spacing="9"
+                          managed="false" visible="false">
+                        <ProgressIndicator prefWidth="18" prefHeight="18"/>
+                        <Label fx:id="busyLabel" styleClass="muted-text" text=""/>
+                    </HBox>
+                    <Label styleClass="faint-text" wrapText="true"
+                           text="By placing this demo order you agree that nothing is really being cooked or delivered."/>
+                </VBox>
+            </HBox>
+
+            <StackPane fx:id="statePane" visible="false" managed="false"/>
+        </StackPane>
+    </center>
+</BorderPane>
